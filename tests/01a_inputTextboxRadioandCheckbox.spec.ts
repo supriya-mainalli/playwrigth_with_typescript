@@ -49,7 +49,7 @@ test.describe('Data entry forms', () => {
         await sun_button.uncheck()
         await expect(sun_button).not.toBeChecked()
 
-        test all checkbox and validate assertions
+        // test all checkbox and validate assertions
         let allDays: Array<string> = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
         for (const day of allDays) {
