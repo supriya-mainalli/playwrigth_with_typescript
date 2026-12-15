@@ -7,7 +7,9 @@ test('Browser context and Validate New tabs', async () => {
 
     await Parentpage.goto('https://testautomationpractice.blogspot.com/')
 
-    const [childPage] = await Promise.all([context.waitForEvent('page'), await Parentpage.locator("button:has-text('New Tab')").click()]);
+    const [childPage] = await Promise.all([
+        context.waitForEvent('page'), 
+        await Parentpage.locator("button:has-text('New Tab')").click()]);
 
     await childPage.waitForLoadState();
 
