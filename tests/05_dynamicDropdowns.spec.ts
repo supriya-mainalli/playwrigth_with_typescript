@@ -1,34 +1,41 @@
-import { test, Locator, expect } from '@playwright/test'
+import { test, expect, Locator } from '@playwright/test'
 
-test('Validate the dynamic dropdowns', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
-    await page.getByPlaceholder('Username').fill('Admin');
-    await page.getByPlaceholder('Password').fill('admin123');
-    await page.getByRole('button', { name: 'Login' }).click();
+test('Test dynamic dropdowns', async ({ page }) => {
+    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    expect(page.getByAltText('company-branding')).toBeVisible()
 
-    //navigate to PIM
-    await page.getByText('PIM').click();
-    await page.waitForTimeout(5000);
-    const totalDropdowns: Locator = page.locator("div[class='oxd-select-text-input']");
-    await expect(totalDropdowns.first()).toBeVisible();
-    const totalCount = await totalDropdowns.count();
+    const username_field = page.getByPlaceholder('Username')
+    await username_field.fill('Admin')
+    await page.getByPlaceholder('Password').fill('admin123')
+    await page.getByRole('button', { name: 'Login' }).click()
 
-    console.log('the count is ', totalCount);
+    const pim_field = page.getByText('PIM')
+    await expect(pim_field).toBeVisible()
+    await pim_field.click()
 
-    //select specific dropdown from the list of dropdowns
-    await totalDropdowns.nth(2).click();
+    //click on job title
+    const job_title = page.locator('.oxd-select-text-input').nth(2)
+    await job_title.click()
 
+    const dropdown_field = page.locator("div[role='option']>span")
+    await expect(dropdown_field.first()).toBeVisible()
 
-    const optionValues: Locator = await page.locator("div[class$='oxd-select-option'] span");
-    await expect(optionValues.first()).toBeVisible();
-    console.log(await optionValues.allInnerTexts());
+    const count_d = await dropdown_field.count()
+    console.log('the count is ', count_d)
 
-    let optionLocators: Locator[] = await page.locator("div[class$='oxd-select-option'] span").all();
-    for (let option of optionLocators) {
-        if (await option.innerText() === 'devops') {
-            await option.click();
+    const dropdown_text = await dropdown_field.allTextContents()
+    console.log(dropdown_text)
+
+    for (let i = 0; i < count_d; i++) {
+        let dropdown_text = await dropdown_field.nth(i).textContent()
+        if (dropdown_text == 'Chief Technical Officer') {
+            await dropdown_field.nth(i).click()
+            console.log('clicked on Chief Technical Officer dropdown')
             break
         }
 
     }
-});
+
+    //verify that Chief technical officer is selected
+    await expect(job_title).toHaveText('Chief Technical Officer')
+})
