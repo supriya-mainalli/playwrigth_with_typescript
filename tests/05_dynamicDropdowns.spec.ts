@@ -36,7 +36,7 @@ test('Test dynamic dropdowns', async ({ page }) => {
 
     }
 
-    //  secnd way of for loops with .all()
+    //  second way of for loops with .all()
     // const dropdown_field_array = await dropdown_field.all()
 
     // for (const option of dropdown_field_array) {
