@@ -36,6 +36,17 @@ test('Test dynamic dropdowns', async ({ page }) => {
 
     }
 
+    //  secnd way of for loops with .all()
+    // const dropdown_field_array = await dropdown_field.all()
+
+    // for (const option of dropdown_field_array) {
+    //     if (await option.innerText() == 'Chief Technical Officer') {
+    //         await option.click()
+    //         console.log('clicked on Chief Technical Officer dropdown')
+    //         break
+    //     }
+    // }
+
     //verify that Chief technical officer is selected
     await expect(job_title).toHaveText('Chief Technical Officer')
 })
